@@ -179,6 +179,16 @@ cd deephaven-core
 ./gradlew server-jetty-app:run -Pgroovy
 ```
 
+#### LQL (OCI Logging Query Language)
+
+The LQL server runs an OCI Logging Query Language console directly in the Web IDE. `-Plql` selects the LQL console type, and `-PlqlSampleData` optionally seeds the sample `"application"` log stream. See [lql/README.md](lql/README.md) for full build, Web IDE, and Java API documentation.
+
+```sh
+git clone https://github.com/deephaven/deephaven-core.git
+cd deephaven-core
+./gradlew server-jetty-app:run -Plql -PlqlSampleData
+```
+
 #### Debugging
 
 You can debug the server by adding the `-Pdebug` flag, and then attaching a debugger to port 5005. This can be used in conjunction with other flags. For example, if you wanted to debug a server and startup with Groovy:

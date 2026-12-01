@@ -265,6 +265,9 @@ project(':engine-query-constants').projectDir = file('engine/query-constants')
 include(':engine-sql')
 project(':engine-sql').projectDir = file('engine/sql')
 
+include(':engine-lql')
+project(':engine-lql').projectDir = file('engine/lql')
+
 include ':engine-processor'
 project(':engine-processor').projectDir = file('engine/processor')
 
@@ -499,6 +502,7 @@ include ':clock'
 include ':clock-impl'
 
 include ':sql'
+include ':lql'
 
 include ':extensions-flight-sql'
 project(':extensions-flight-sql').projectDir = file('extensions/flight-sql')

@@ -32,6 +32,14 @@ if (hasProperty('groovy')) {
     extraJvmArgs += ['-Ddeephaven.console.type=groovy']
 }
 
+if (hasProperty('lql')) {
+    extraJvmArgs += ['-Ddeephaven.console.type=lql']
+}
+
+if (hasProperty('lqlSampleData')) {
+    extraJvmArgs += ['-Ddeephaven.lql.sampleData=true']
+}
+
 if (!hasProperty('excludeHotspotImpl')) {
     extraJvmArgs += ['--add-exports', 'java.management/sun.management=ALL-UNNAMED']
 }

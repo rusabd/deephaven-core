@@ -9,6 +9,9 @@ dependencies {
     implementation project(':authentication')
     implementation project(':authorization')
     implementation project(':engine-table')
+    api(project(':engine-lql')) {
+        because 'downstream dagger compile, see deephaven-core#1722'
+    }
     implementation project(':engine-function')
     implementation project(':extensions-csv')
     implementation project(':extensions-arrow')

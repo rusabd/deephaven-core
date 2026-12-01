@@ -1,0 +1,45 @@
+plugins {
+    id 'java-library'
+    id 'antlr'
+    id 'io.deephaven.project.register'
+}
+
+description = 'The Deephaven OCI Logging Query Language (LQL) parser and QST compiler'
+
+configurations {
+    // Keep the ANTLR code generator tool off the api/runtime classpath; depend only on antlr4-runtime at runtime.
+    api {
+        extendsFrom = extendsFrom.findAll { it != configurations.antlr }
+    }
+}
+
+generateGrammarSource {
+    maxHeapSize = '64m'
+    arguments += ['-visitor', '-no-listener', '-package', 'io.deephaven.lql.antlr']
+}
+
+spotless {
+    java {
+        targetExclude 'build/generated-src/**'
+    }
+}
+
+dependencies {
+    antlr libs.antlr4
+
+    api project(':qst')
+    implementation libs.antlr4.runtime
+    implementation project(':engine-query-constants')
+    implementation platform(libs.jackson.bom)
+    implementation libs.jackson.databind
+
+    testImplementation libs.assertj
+    testImplementation platform(libs.junit.bom)
+    testImplementation libs.junit.jupiter
+    testRuntimeOnly libs.junit.platform.launcher
+    testRuntimeOnly libs.slf4j.simple
+}
+
+test {
+    useJUnitPlatform()
+}

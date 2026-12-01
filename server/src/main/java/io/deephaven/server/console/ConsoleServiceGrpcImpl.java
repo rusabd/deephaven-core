@@ -10,6 +10,7 @@ import io.deephaven.base.clock.Clock;
 import io.deephaven.configuration.Configuration;
 import io.deephaven.engine.context.ExecutionContext;
 import io.deephaven.engine.context.QueryScope;
+import io.deephaven.engine.lql.LqlDeephavenSession;
 import io.deephaven.engine.table.Table;
 import io.deephaven.engine.table.impl.perf.QueryPerformanceNugget;
 import io.deephaven.engine.table.impl.perf.QueryPerformanceRecorder;
@@ -33,6 +34,7 @@ import io.deephaven.proto.backplane.grpc.TypedTicket;
 import io.deephaven.proto.backplane.script.grpc.*;
 import io.deephaven.proto.util.Exceptions;
 import io.deephaven.server.console.completer.JavaAutoCompleteObserver;
+import io.deephaven.server.console.completer.LqlAutoCompleteObserver;
 import io.deephaven.server.console.completer.PythonAutoCompleteObserver;
 import io.deephaven.server.session.SessionCloseableObserver;
 import io.deephaven.server.session.SessionService;
@@ -356,6 +358,10 @@ public class ConsoleServiceGrpcImpl extends ConsoleServiceGrpc.ConsoleServiceImp
                     : "No jedi dependency available in python environment; disabling autocomplete.").endl();
             return canJedi ? new PythonAutoCompleteObserver(responseObserver, scriptSessionProvider, session)
                     : new NoopAutoCompleteObserver(session, responseObserver);
+        }
+
+        if (LqlDeephavenSession.SCRIPT_TYPE.equals(scriptSessionProvider.get().scriptType())) {
+            return new LqlAutoCompleteObserver(session, responseObserver);
         }
 
         return new JavaAutoCompleteObserver(session, responseObserver, customCompletionFactory);

@@ -1,0 +1,27 @@
+plugins {
+    id 'java-library'
+    id 'io.deephaven.project.register'
+}
+
+description = 'Deephaven engine execution wrapper for OCI Logging Query Language (LQL)'
+
+dependencies {
+    api project(':engine-api')
+    api project(':engine-table')
+    api project(':lql')
+    api project(':plugin')
+    implementation project(':Configuration')
+    implementation project(':engine-query-constants')
+    implementation project(':log-factory')
+    compileOnly libs.jetbrains.annotations
+
+    testImplementation libs.junit4
+    testImplementation libs.assertj
+    testImplementation project(':engine-test-utils')
+    testImplementation project(':engine-context')
+
+    testRuntimeOnly project(':log-to-slf4j'),
+            project(':configs'),
+            project(':test-configs')
+    testRuntimeOnly libs.slf4j.simple
+}

@@ -8,6 +8,7 @@ import io.deephaven.server.plugin.AuthorizationProviderAdapterModule;
 import io.deephaven.time.calendar.CalendarsFromConfigurationModule;
 import io.deephaven.server.console.ExecutionContextModule;
 import io.deephaven.server.console.groovy.GroovyConsoleSessionModule;
+import io.deephaven.server.console.lql.LqlConsoleSessionModule;
 import io.deephaven.server.console.python.PythonConsoleSessionModule;
 import io.deephaven.server.console.python.PythonGlobalScopeCopyModule;
 import io.deephaven.server.healthcheck.HealthCheckModule;
@@ -47,6 +48,7 @@ import io.deephaven.server.session.ObfuscatingErrorTransformerModule;
         PythonPluginsRegistration.Module.class,
         PythonConsoleSessionModule.class,
         GroovyConsoleSessionModule.class,
+        LqlConsoleSessionModule.class,
         ExecutionContextModule.class,
         ObfuscatingErrorTransformerModule.class,
         CalendarsFromConfigurationModule.class,

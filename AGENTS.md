@@ -25,6 +25,9 @@ The build is driven by `./gradlew` from the repo root. Subprojects are addressed
 # Run the Groovy server instead
 ./gradlew server-jetty-app:run -Pgroovy
 
+# Run the LQL (OCI Logging Query Language) server instead (optional -PlqlSampleData)
+./gradlew server-jetty-app:run -Plql -PlqlSampleData
+
 # Attach a debugger on port 5005 (combine with other flags)
 ./gradlew server-jetty-app:run -Pgroovy -Pdebug
 
@@ -231,3 +234,4 @@ tests to add.
 - **`Util`, `Configuration`, `IO`, `Base`, `log-factory`**: foundational utilities, the
   `Configuration` property system, and the logging framework.
 - **`engine/sql`** and **`sql/`**: SQL front-end over the table engine.
+- **`engine/lql`** and **`lql/`**: ANTLR 4-backed OCI Logging Query Language (LQL) front-end over the table engine, with Web IDE console support (`LqlConsoleSessionModule`, `LqlAutoCompleteObserver`). See `lql/README.md`.

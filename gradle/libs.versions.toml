@@ -1,6 +1,7 @@
 [versions]
 adbc = "0.25.0"
 airlift = "2.0.3"
+antlr4 = "4.13.2"
 arrow = "19.0.0"
 autoservice = "1.1.1"
 avro = "1.12.2"
@@ -113,6 +114,9 @@ spockframework = "2.5-groovy-3.0"
 adbc-flight-sql = { module = "org.apache.arrow.adbc:adbc-driver-flight-sql", version.ref = "adbc" }
 
 airlift-aircompressor = { module = "io.airlift:aircompressor", version.ref = "airlift"}
+
+antlr4 = { module = "org.antlr:antlr4", version.ref = "antlr4" }
+antlr4-runtime = { module = "org.antlr:antlr4-runtime", version.ref = "antlr4" }
 
 arrow-compression = { module = "org.apache.arrow:arrow-compression", version.ref = "arrow" }
 arrow-format = { module = "org.apache.arrow:arrow-format", version.ref = "arrow" }
